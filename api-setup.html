@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Setup Guide - Weather Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .icon {
+            font-size: 3rem;
+            color: #f59e0b;
+            margin-bottom: 1rem;
+        }
+        h1 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1.75rem;
+        }
+        .subtitle {
+            color: #64748b;
+            font-size: 1rem;
+        }
+        .steps {
+            margin: 2rem 0;
+        }
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #3b82f6;
+        }
+        .step-number {
+            background: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            font-size: 0.875rem;
+        }
+        .step-content h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        .step-content p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        .api-link {
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 1rem 0;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .api-link:hover {
+            background: #059669;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-size: 0.875rem;
+        }
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+        .warning {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .warning-icon {
+            color: #f59e0b;
+            margin-right: 0.5rem;
+        }
+        .success {
+            background: #d1fae5;
+            border: 1px solid #10b981;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        .success-icon {
+            color: #10b981;
+            margin-right: 0.5rem;
+        }
+        .back-btn {
+            background: #6366f1;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+        .back-btn:hover {
+            background: #4f46e5;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <h1>Setup Your API Key</h1>
+            <p class="subtitle">Get free access to real-time weather data</p>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Visit OpenWeatherMap</h3>
+                    <p>Click the button below to visit OpenWeatherMap's API page and sign up for a free account.</p>
+                    <a href="https://openweathermap.org/api" target="_blank" class="api-link">
+                        <i class="fas fa-external-link-alt"></i> Get Your Free API Key
+                    </a>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Create Account & Generate Key</h3>
+                    <p>Sign up for a free account, verify your email, then go to "API keys" in your dashboard and generate a new key.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Configure Your App</h3>
+                    <p>Open <strong>js/config.js</strong> in your project folder and replace the placeholder with your API key:</p>
+                    <div class="code-block">
+API_KEY: '<span class="highlight">your-actual-api-key-here</span>'
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Save & Refresh</h3>
+                    <p>Save the config.js file and refresh your browser. Your weather dashboard will be ready to use!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning">
+            <i class="fas fa-clock warning-icon"></i>
+            <strong>Wait Time:</strong> New API keys take 10-15 minutes to activate. If you get an "Invalid API key" error, please wait and try again.
+        </div>
+
+        <div class="success">
+            <i class="fas fa-info-circle success-icon"></i>
+            <strong>Free Tier:</strong> Includes 1,000 API calls per day - more than enough for personal use!
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>
