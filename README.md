@@ -2,8 +2,6 @@
 
 A clean, responsive, and user-friendly web application that provides real-time, location-based weather information with current conditions and 5-day forecast. Built with modern web technologies and accessibility in mind.
 
-![Weather Dashboard Preview](https://via.placeholder.com/800x400/74b9ff/ffffff?text=Dynamic+Weather+Dashboard)
-
 ## ✨ Features
 
 ### 🎯 Core Functionality
